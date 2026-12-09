@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """0/1 Knapsack Blitz — fastest exact solver (Akun 1 / @joyboy1).
 
-Reads the single batch file from /input/<id>.in and writes T answers,
-one per case, to /output/<id>.out. Standard input is closed and standard
-output is not read, so all I/O is through those files.
+Reads the single batch file from the input directory and writes T
+answers, one per case, to the output directory. The directories come
+from MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR when the grader sets them
+(its process driver hands the mounts over as environment variables),
+and fall back to /input and /output (the mounts themselves in a
+container). Standard input is closed and standard output is not read,
+so all I/O is through those files.
 
 Per case the solver picks the fastest exact method for the bound the
 case meets: a DP over capacity when n*W is small, a DP over value when
@@ -168,8 +172,8 @@ def solve_case(items, W):
 
 
 def main():
-    in_dir = "/input"
-    out_dir = "/output"
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = sorted(n for n in os.listdir(in_dir) if n.endswith(".in"))
     name = names[0]
     case_id = name[:-3]
